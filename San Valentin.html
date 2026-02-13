@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Valentine Letter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" sizes="192x192" href="https://i.imgur.com/8ZDMdga.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Pixelify+Sans:wght@400..700&display=swap"
+    rel="stylesheet" />
+  <title>Document</title>
+</head>
+
+<body>
+  <!-- Envelope Screen -->
+  <div id="envelope-container">
+    <img src="https://i.imgur.com/KTKH6Eb.png" alt="Envelope" id="envelope" />
+    <p> Letter for You 💖</p>
+  </div>
+
+  <!-- Letter Screen -->
+  <div id="letter-container">
+    <div class="letter-window">
+      <h1 id="letter-title">Will you be my Valentine?</h1>
+
+      <img src="https://i.imgur.com/ors6HX3.gif" class="cat" id="letter-cat" />
+      <div class="buttons" id="letter-buttons">
+        <img src="https://i.imgur.com/8SAFWzT.png" class="btn yes-btn" alt="Yes" />
+
+        <div class="no-wrapper">
+          <img src="https://i.imgur.com/dCNZFNg.png" class="btn no-btn" alt="No" />
+        </div>
+      </div>
+
+      <p id="final-text" class="final-text" style="display: none">
+        <a href="https://digibouquet.vercel.app/bouquet/476382ec-f406-4d95-aaa6-2b078fffa169" target="_blank">Click here
+          for a special gift!</a>
+        <strong>but, I wanna say: </strong>U are amazing, and so special to me, and I hope we can s hare many more
+        moments together
+      </p>
+
+    </div>
+  </div>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-image: url("https://i.imgur.com/oKhHRHN.jpeg");
+      font-family: "Pixelify Sans", sans-serif;
+    }
+
+    /* Envelope Screen */
+    #envelope-container {
+      text-align: center;
+      cursor: pointer;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+
+      10% {
+        transform: scale(1.02);
+      }
+
+      15% {
+        transform: scale(1.03);
+      }
+
+      20% {
+        transform: scale(1.04);
+      }
+
+      25% {
+        transform: scale(1.05);
+      }
+
+      30% {
+        transform: scale(1.06);
+      }
+
+      35% {
+        transform: scale(1.07);
+      }
+
+      40% {
+        transform: scale(1.08);
+      }
+
+      45% {
+        transform: scale(1.08);
+      }
+
+      50% {
+        transform: scale(1.1);
+      }
+
+      65% {
+        transform: scale(1.05);
+      }
+
+      75% {
+        transform: scale(1.03);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    #envelope {
+      width: 200px;
+      animation: pulse 0.8s infinite;
+      cursor: pointer;
+    }
+
+    #letter-container {
+      display: none;
+      position: fixed;
+      inset: 0;
+      justify-content: center;
+      align-items: center;
+    }
+
+    a {
+      color: #994949;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: #ff3333;
+      text-decoration: underline;
+    }
+
+    .letter-window {
+      width: 90vw;
+      max-width: 800px;
+      aspect-ratio: 3/2;
+      padding: 20px 20px 0 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background-image: url("https://i.imgur.com/Qa24ZMD.png");
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      border-radius: 12px;
+      gap: 1px;
+      padding-top: 180px;
+
+      transform: scale(1.2);
+      opacity: 0;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+
+    .letter-window.open {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    @media (max-width: 720px) {
+      h1 {
+        font-size: 24px;
+        margin: 10px 0;
+      }
+    }
+
+    .a {
+      color: #ff5b5b;
+      font-weight: bold;
+    }
+
+    p {
+      font-size: 40px;
+    }
+
+    /* Cat */
+
+    .cat {
+      width: 250px;
+      margin: 10px 0;
+      transition: width 0.4s ease;
+    }
+
+    @media (max-width: 720px) {
+      .cat {
+        width: 125px;
+        margin: 36px 0;
+        transition: width 0.4s ease;
+      }
+    }
+
+
+
+
+    .letter-window.final .cat {
+      width: 180px;
+    }
+
+    @media (max-width: 720px) {
+      .letter-window.final .cat {
+        width: 132px;
+      }
+    }
+
+    /* buttons */
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+    }
+
+    @media (max-width: 720px) {
+      .buttons {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 40px;
+      }
+    }
+
+    #heart .no-wrapper {
+      position: relative;
+    }
+
+    .btn {
+      width: 120px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .yes-btn,
+    .no-btn {
+      width: 120px;
+      height: auto;
+      display: inline-block;
+    }
+
+    @media (max-width: 720px) {
+
+      .yes-btn,
+      .no-btn {
+        width: 96px;
+      }
+    }
+
+    .yes-btn {
+      position: relative;
+      z-index: 2;
+      transform-origin: center center;
+      transition: transform 0.3s ease;
+    }
+
+    .no-btn {
+      z-index: 1;
+      position: relative;
+      transition: transform 0.15s ease;
+      cursor: default;
+    }
+
+    .final-text {
+      font-size: 20px;
+      line-height: 1.24;
+      text-align: center;
+      display: inline-block;
+      padding: 3px 20px;
+      background-color: rgba(255, 91, 91, 0.568);
+      border-radius: 50px;
+    }
+  </style>
+
+  <script>// Elements
+    const envelope = document.getElementById("envelope-container");
+    const letter = document.getElementById("letter-container");
+    const noBtn = document.querySelector(".no-btn");
+    const yesBtn = document.querySelector(".btn[alt='Yes']");
+
+    const title = document.getElementById("letter-title");
+    const catImg = document.getElementById("letter-cat");
+    const buttons = document.getElementById("letter-buttons");
+    const finalText = document.getElementById("final-text");
+
+    // Click Envelope
+
+    envelope.addEventListener("click", () => {
+      envelope.style.display = "none";
+      letter.style.display = "flex";
+
+      setTimeout(() => {
+        document.querySelector(".letter-window").classList.add("open");
+      }, 50);
+    });
+
+    // Logic to move the NO btn
+
+    noBtn.addEventListener("mouseover", () => {
+      const min = 10;
+      const max = 10;
+
+      const distance = Math.random() * (max - min) + min;
+      const angle = Math.random() * Math.PI * 2;
+
+      const moveX = Math.cos(angle) * distance;
+      const moveY = Math.sin(angle) * distance;
+
+      noBtn.style.transition = "transform 0.3s ease";
+      noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+    });
+
+    // Add support for touch events for NO button
+    noBtn.addEventListener("touchstart", () => {
+      const min = 80;
+      const max = 150;
+
+      const distance = Math.random() * (max - min) + min;
+      const angle = Math.random() * Math.PI * 2;
+
+      const moveX = Math.cos(angle) * distance;
+      const moveY = Math.sin(angle) * distance;
+
+      noBtn.style.transition = "transform 0.3s ease";
+      noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+    });
+
+
+
+    // // YES is clicked
+
+    yesBtn.addEventListener("click", () => {
+      title.textContent = "I knew you would say YES!";
+
+      catImg.src = "https://i.imgur.com/43MRsQR.gif";
+
+      document.querySelector(".letter-window").classList.add("final");
+
+
+      buttons.style.display = "none";
+
+      finalText.style.display = "block";
+    });</script>
+</body>
+
+</html>
